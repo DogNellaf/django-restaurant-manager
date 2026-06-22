@@ -1,0 +1,59 @@
+﻿{% extends "bistro/base.html" %}
+
+{% block title %}Р—Р°РєР°Р· #{{ order.pk }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'order_list' %}">Р—Р°РєР°Р·С‹</a></li>
+        <li class="breadcrumb-item active">Р—Р°РєР°Р· #{{ order.pk }}</li>
+    </ol>
+</nav>
+
+<h1 class="h2 mb-1">Р—Р°РєР°Р· #{{ order.pk }}</h1>
+<p class="text-muted mb-4">{{ order.created_at|date:"d.m.Y H:i" }}</p>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header"><strong>РЎРѕСЃС‚Р°РІ Р·Р°РєР°Р·Р°</strong></div>
+            <ul class="list-group list-group-flush">
+                {% for dish in order.dishes.all %}
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <a href="{% url 'dish_detail' dish.pk %}">{{ dish.title }}</a>
+                    <span class="badge bg-secondary">{{ dish.price }} в‚Ѕ</span>
+                </li>
+                {% empty %}
+                <li class="list-group-item text-muted">Р‘Р»СЋРґР° РЅРµ РІС‹Р±СЂР°РЅС‹</li>
+                {% endfor %}
+            </ul>
+            <div class="card-footer d-flex justify-content-between">
+                <strong>РС‚РѕРіРѕ</strong>
+                <strong>{{ order.total_price }} в‚Ѕ</strong>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header"><strong>РРЅС„РѕСЂРјР°С†РёСЏ</strong></div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                    <small class="text-muted d-block">Р РµСЃС‚РѕСЂР°РЅ</small>
+                    {% if order.restaurant %}
+                    <a href="{% url 'restaurant_detail' order.restaurant.pk %}">{{ order.restaurant.title }}</a>
+                    {% else %}
+                    <span class="text-muted">РќРµ СѓРєР°Р·Р°РЅ</span>
+                    {% endif %}
+                </li>
+                <li class="list-group-item">
+                    <small class="text-muted d-block">Р”Р°С‚Р° СЃРѕР·РґР°РЅРёСЏ</small>
+                    {{ order.created_at|date:"d.m.Y H:i" }}
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'order_list' %}" class="btn btn-outline-secondary">в†ђ Р’СЃРµ Р·Р°РєР°Р·С‹</a>
+{% endblock %}
+

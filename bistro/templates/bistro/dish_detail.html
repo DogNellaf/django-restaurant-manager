@@ -1,0 +1,39 @@
+﻿{% extends "bistro/base.html" %}
+
+{% block title %}{{ dish.title }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'dish_list' %}">Р‘Р»СЋРґР°</a></li>
+        {% if dish.restaurant %}
+        <li class="breadcrumb-item">
+            <a href="{% url 'restaurant_detail' dish.restaurant.pk %}">{{ dish.restaurant.title }}</a>
+        </li>
+        {% endif %}
+        <li class="breadcrumb-item active">{{ dish.title }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    {% if dish.image %}
+    <div class="col-md-5 mb-4">
+        <img src="{{ dish.image.url }}" class="img-fluid rounded shadow-sm" alt="{{ dish.title }}">
+    </div>
+    {% endif %}
+    <div class="col-md-{% if dish.image %}7{% else %}12{% endif %}">
+        <h1 class="h2 mb-2">{{ dish.title }}</h1>
+        {% if dish.restaurant %}
+        <p class="text-muted mb-3">
+            <a href="{% url 'restaurant_detail' dish.restaurant.pk %}">{{ dish.restaurant.title }}</a>
+        </p>
+        {% endif %}
+        {% if dish.description %}
+        <p class="lead mb-3">{{ dish.description }}</p>
+        {% endif %}
+        <p class="fs-4 fw-bold mb-4">{{ dish.price }} в‚Ѕ</p>
+        <a href="{% url 'order_create' %}" class="btn btn-warning">РЎРґРµР»Р°С‚СЊ Р·Р°РєР°Р·</a>
+    </div>
+</div>
+{% endblock %}
+

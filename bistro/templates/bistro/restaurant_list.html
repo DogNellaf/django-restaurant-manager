@@ -1,0 +1,27 @@
+﻿{% extends "bistro/base.html" %}
+
+{% block title %}Р’СЃРµ СЂРµСЃС‚РѕСЂР°РЅС‹{% endblock %}
+
+{% block content %}
+<h1 class="h2 mb-4">Р’СЃРµ СЂРµСЃС‚РѕСЂР°РЅС‹</h1>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for restaurant in restaurants %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ restaurant.title }}</h5>
+                <p class="card-text text-muted mb-1"><small>{{ restaurant.area }}</small></p>
+                <p class="card-text">{{ restaurant.address }}</p>
+            </div>
+            <div class="card-footer bg-transparent">
+                <a href="{% url 'restaurant_detail' restaurant.pk %}" class="btn btn-outline-primary btn-sm">РџРѕРґСЂРѕР±РЅРµРµ</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><p class="text-muted">Р РµСЃС‚РѕСЂР°РЅС‹ РЅРµ РЅР°Р№РґРµРЅС‹.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}
+

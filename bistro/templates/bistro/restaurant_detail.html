@@ -1,0 +1,47 @@
+﻿{% extends "bistro/base.html" %}
+
+{% block title %}{{ restaurant.title }}{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'restaurant_list' %}">Р РµСЃС‚РѕСЂР°РЅС‹</a></li>
+        <li class="breadcrumb-item active">{{ restaurant.title }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-start mb-4">
+    <div>
+        <h1 class="h2 mb-1">{{ restaurant.title }}</h1>
+        <p class="text-muted mb-0">{{ restaurant.address }}</p>
+        <p class="text-muted"><small>{{ restaurant.area }}</small></p>
+    </div>
+    <a href="{% url 'order_create' %}" class="btn btn-warning">РЎРґРµР»Р°С‚СЊ Р·Р°РєР°Р·</a>
+</div>
+
+<h2 class="h4 mb-3">РњРµРЅСЋ</h2>
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for dish in dishes %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if dish.image %}
+            <img src="{{ dish.image.url }}" class="card-img-top" alt="{{ dish.title }}" style="height:180px;object-fit:cover">
+            {% endif %}
+            <div class="card-body">
+                <h6 class="card-title">{{ dish.title }}</h6>
+                {% if dish.description %}
+                <p class="card-text text-muted small">{{ dish.description|truncatewords:15 }}</p>
+                {% endif %}
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+                <strong>{{ dish.price }} в‚Ѕ</strong>
+                <a href="{% url 'dish_detail' dish.pk %}" class="btn btn-outline-secondary btn-sm">РџРѕРґСЂРѕР±РЅРµРµ</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><p class="text-muted">Р’ СЌС‚РѕРј СЂРµСЃС‚РѕСЂР°РЅРµ РїРѕРєР° РЅРµС‚ Р±Р»СЋРґ.</p></div>
+    {% endfor %}
+</div>
+{% endblock %}
+

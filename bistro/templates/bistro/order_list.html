@@ -1,0 +1,44 @@
+﻿{% extends "bistro/base.html" %}
+
+{% block title %}Р—Р°РєР°Р·С‹{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">Р—Р°РєР°Р·С‹</h1>
+    <a href="{% url 'order_create' %}" class="btn btn-warning">РќРѕРІС‹Р№ Р·Р°РєР°Р·</a>
+</div>
+
+{% if orders %}
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm rounded">
+        <thead class="table-dark">
+            <tr>
+                <th>в„–</th>
+                <th>Р”Р°С‚Р°</th>
+                <th>Р РµСЃС‚РѕСЂР°РЅ</th>
+                <th>Р‘Р»СЋРґР°</th>
+                <th>РЎСѓРјРјР°</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.pk }}</td>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                <td>{{ order.restaurant|default:"вЂ”" }}</td>
+                <td>{{ order.dishes.count }}</td>
+                <td><strong>{{ order.total_price }} в‚Ѕ</strong></td>
+                <td>
+                    <a href="{% url 'order_detail' order.pk %}" class="btn btn-outline-primary btn-sm">РџРѕРґСЂРѕР±РЅРµРµ</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-muted">Р—Р°РєР°Р·РѕРІ РїРѕРєР° РЅРµС‚.</p>
+{% endif %}
+{% endblock %}
+
